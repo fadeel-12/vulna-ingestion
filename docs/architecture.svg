@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1300" viewBox="0 0 1200 650" style="color:#111;background:#fff" color="#111" role="img" aria-label="Nine-step data path. The scheduler reads each feed's last run from the checkpoint table and starts the sync. Connectors fetch NVD, GHSA, OSV, EPSS and KEV. The orchestrator merges records by CVE id. The CVE row and its outbox event are saved in one database transaction, and the checkpoint is updated. The relay reads pending events, publishes them to NATS JetStream with the event id as message id, waits for the PubAck confirmation from NATS, and then sets sent_at. Other services pull and ack the events and fetch full records from the REST API.">
+<rect x="0" y="0" width="1200" height="650" fill="#fff"/><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+</defs>
+<g font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="currentColor">
+<text x="20" y="30" font-size="12" font-weight="700">External feeds</text>
+<text x="250" y="30" font-size="12" font-weight="700">Sync (run_scheduler process)</text>
+<text x="480" y="30" font-size="12" font-weight="700">Database</text>
+<text x="760" y="30" font-size="12" font-weight="700">run_relay process</text>
+<text x="990" y="30" font-size="12" font-weight="700">Broker and readers</text>
+<line x1="20" y1="40" x2="1180" y2="40" stroke="currentColor" stroke-opacity=".25"/>
+
+<g>
+<rect x="20" y="60" width="170" height="46" fill="#ececea" stroke="currentColor"/>
+<text x="32" y="80" font-size="14" font-weight="700">NVD</text>
+<text x="32" y="97" font-size="11">CVE records, CVSS</text>
+<line x1="190" y1="83" x2="248" y2="200" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>
+<rect x="20" y="118" width="170" height="46" fill="#ececea" stroke="currentColor"/>
+<text x="32" y="138" font-size="14" font-weight="700">GHSA</text>
+<text x="32" y="155" font-size="11">advisories, ranges</text>
+<line x1="190" y1="141" x2="248" y2="226" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>
+<rect x="20" y="176" width="170" height="46" fill="#ececea" stroke="currentColor"/>
+<text x="32" y="196" font-size="14" font-weight="700">OSV</text>
+<text x="32" y="213" font-size="11">package ranges</text>
+<line x1="190" y1="199" x2="248" y2="252" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>
+<rect x="20" y="234" width="170" height="46" fill="#ececea" stroke="currentColor"/>
+<text x="32" y="254" font-size="14" font-weight="700">EPSS</text>
+<text x="32" y="271" font-size="11">exploit probability</text>
+<line x1="190" y1="257" x2="248" y2="278" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>
+<rect x="20" y="292" width="170" height="46" fill="#ececea" stroke="currentColor"/>
+<text x="32" y="312" font-size="14" font-weight="700">KEV</text>
+<text x="32" y="329" font-size="11">exploited in the wild</text>
+<line x1="190" y1="315" x2="248" y2="304" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>
+<text x="20" y="364" font-size="11">fetched over HTTPS</text>
+<text x="20" y="380" font-size="11">with rate limit + retry</text>
+</g>
+
+<!-- scheduler -->
+<rect x="250" y="60" width="180" height="62" fill="#ececea" stroke="currentColor"/>
+<text x="262" y="85" font-size="14" font-weight="700">run_scheduler</text>
+<text x="262" y="106" font-size="12">checks every 60 s</text>
+<line x1="340" y1="122" x2="340" y2="164" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="348" y="148" font-size="11">starts due feed</text>
+
+<!-- checkpoints -->
+<rect x="480" y="60" width="230" height="62" fill="#ececea" stroke="currentColor"/>
+<text x="492" y="85" font-size="14" font-weight="700">ingestion_checkpoints</text>
+<text x="492" y="106" font-size="12">per feed: last_synced_at, status</text>
+<line x1="478" y1="82" x2="432" y2="82" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="436" y="74" font-size="11">last run</text>
+<line x1="430" y1="180" x2="520" y2="124" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="452" y="140" font-size="11">on success</text>
+
+<!-- orchestrator -->
+<rect x="250" y="166" width="180" height="176" fill="#ececea" stroke="currentColor"/>
+<text x="262" y="191" font-size="14" font-weight="700">SyncOrchestrator</text>
+<text x="262" y="214" font-size="12">connector per feed:</text>
+<text x="262" y="232" font-size="12">rate limit, 3 retries</text>
+<text x="262" y="256" font-size="12">merge by cve_id:</text>
+<text x="262" y="274" font-size="12">NVD may overwrite,</text>
+<text x="262" y="292" font-size="12">others fill empty</text>
+<text x="262" y="316" font-size="12">event only if changed</text>
+
+<!-- transaction -->
+<rect x="480" y="160" width="230" height="300" fill="#ffe600" stroke="#111" stroke-width="2"/>
+<text x="494" y="184" font-size="13" font-weight="700" fill="#111">One DB transaction</text>
+<text x="494" y="201" font-size="11" fill="#111">both saved, or neither</text>
+<rect x="496" y="214" width="198" height="94" fill="#fff" stroke="#111"/>
+<text x="508" y="237" font-size="14" font-weight="700" fill="#111">vulnerabilities</text>
+<text x="508" y="257" font-size="12" fill="#111">+ vulnerability_ranges</text>
+<text x="508" y="276" font-size="12" fill="#111">one row per CVE: CVSS,</text>
+<text x="508" y="294" font-size="12" fill="#111">EPSS, KEV, package ranges</text>
+<rect x="496" y="342" width="198" height="104" fill="#fff" stroke="#111"/>
+<text x="508" y="365" font-size="14" font-weight="700" fill="#111">ingestion_outbox</text>
+<text x="508" y="385" font-size="12" fill="#111">event_id, event_type,</text>
+<text x="508" y="403" font-size="12" fill="#111">cve_id, payload</text>
+<text x="508" y="423" font-size="12" fill="#111">sent_at empty = pending</text>
+<line x1="595" y1="308" x2="595" y2="340" stroke="#111" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="603" y="329" font-size="11" fill="#111">+ event</text>
+<line x1="430" y1="262" x2="478" y2="262" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="434" y="254" font-size="11">upsert</text>
+
+<!-- relay -->
+<rect x="760" y="330" width="180" height="96" fill="#ececea" stroke="currentColor"/>
+<text x="772" y="354" font-size="14" font-weight="700">run_relay</text>
+<text x="772" y="375" font-size="12">every 2 s, 100 per batch</text>
+<text x="772" y="393" font-size="12">oldest first, one instance</text>
+<text x="772" y="411" font-size="12">5 failures = dead</text>
+<line x1="712" y1="362" x2="758" y2="362" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="716" y="354" font-size="11">pending</text>
+<path d="M820 426 C820 478 770 482 712 440" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="740" y="492" font-size="11">on PubAck: sets sent_at</text>
+
+<!-- nats -->
+<rect x="990" y="290" width="190" height="168" fill="#ececea" stroke="currentColor" stroke-width="2"/>
+<text x="1002" y="314" font-size="14" font-weight="700">NATS JetStream</text>
+<text x="1002" y="337" font-size="12">stream VULN_INGESTION</text>
+<text x="1002" y="356" font-size="12">subjects vuln.&gt;</text>
+<text x="1002" y="375" font-size="12">stored on a volume</text>
+<text x="1002" y="394" font-size="12">drops same Msg-Id</text>
+<text x="1002" y="410" font-size="12">within 1 h</text>
+<text x="1002" y="440" font-size="12">monitor :8222</text>
+<line x1="940" y1="370" x2="988" y2="370" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="944" y="360" font-size="11">publish</text>
+<text x="944" y="390" font-size="11">Msg-Id</text>
+<line x1="988" y1="408" x2="942" y2="408" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="944" y="424" font-size="11" font-weight="700">PubAck</text>
+
+<!-- consumers -->
+<g>
+<rect x="860" y="516" width="100" height="44" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
+<text x="870" y="543" font-size="13" font-weight="700">Matcher</text>
+<rect x="970" y="516" width="100" height="44" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
+<text x="980" y="543" font-size="13" font-weight="700">Notification</text>
+<rect x="1080" y="516" width="100" height="44" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
+<text x="1090" y="543" font-size="13" font-weight="700">Analytics</text>
+<text x="860" y="584" font-size="11">other teams, skip known event_id</text>
+</g>
+<line x1="1085" y1="458" x2="1085" y2="514" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1093" y="492" font-size="11">pull + ack</text>
+<text x="1093" y="506" font-size="11">(consumer ack)</text>
+
+<!-- api -->
+<rect x="480" y="530" width="230" height="64" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
+<text x="494" y="556" font-size="14" font-weight="700">REST API</text>
+<text x="494" y="577" font-size="12">GET /api/v1/vulnerabilities/{id}</text>
+<line x1="595" y1="462" x2="595" y2="528" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="603" y="512" font-size="11">reads</text>
+<line x1="855" y1="572" x2="712" y2="572" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="722" y="563" font-size="11">fetch full CVE</text>
+
+<!-- step markers -->
+<g font-size="12" font-weight="700" text-anchor="middle">
+<circle cx="236" cy="58" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="236" y="62" fill="#111">1</text>
+<circle cx="200" cy="48" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="200" y="52" fill="#111">2</text>
+<circle cx="414" cy="184" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="414" y="188" fill="#111">3</text>
+<circle cx="724" cy="176" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="724" y="180" fill="#111">4</text>
+<circle cx="724" cy="62" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="724" y="66" fill="#111">5</text>
+<circle cx="746" cy="330" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="746" y="334" fill="#111">6</text>
+<circle cx="976" cy="290" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="976" y="294" fill="#111">7</text>
+<circle cx="850" cy="450" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="850" y="454" fill="#111">8</text>
+<circle cx="1062" cy="486" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="1062" y="490" fill="#111">9</text>
+<circle cx="466" cy="528" r="11" fill="#ffe600" stroke="#111" stroke-width="1.5"/><text x="466" y="532" fill="#111">9</text>
+</g>
+</g>
+<text x="20" y="635" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55554f">VulnA WP1 Ingestion Service. Yellow numbers = steps 1-9. Yellow area = one DB transaction. Dashed = other teams / not running yet. State 2026-12-07.</text></svg>

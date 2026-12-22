@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2420" height="1440" viewBox="0 0 1210 720" font-family="Hanken Grotesk,Helvetica,Arial,sans-serif" role="img" aria-label="Entity relationship diagram. One Vulnerability has zero or many VulnerabilityRanges through a real foreign key on cve_id, and zero or many OutboxEvents through a logical cve_id link without a foreign key. IngestionCheckpoint stands alone.">
+<defs>
+<marker id="erak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+<marker id="eropen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#111" stroke-width="1.5"/></marker>
+<marker id="erdia" viewBox="0 0 14 10" refX="0" refY="5" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 5L7 0L14 5L7 10z" fill="#111"/></marker>
+</defs>
+<rect width="1210" height="720" fill="#fff"/>
+<text x="30" y="30" font-size="14" fill="#111" text-anchor="start" font-weight="700">Entities and how they relate</text>
+<line x1="30" y1="42" x2="1180" y2="42" stroke="#bbb" stroke-width="1.5"/>
+<rect x="60" y="120" width="320" height="218" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="72" y="141" font-size="15" fill="#111" text-anchor="start" font-weight="700">Vulnerability</text>
+<text x="72" y="158" font-size="11" fill="#444" text-anchor="start">one row per CVE, merged from 5 feeds</text>
+<line x1="60" y1="166" x2="380" y2="166" stroke="#111" stroke-width="1.5"/>
+<rect x="64" y="169" width="312" height="16" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="72" y="181" font-size="10" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="104" y="181" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="104" y="199" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">description</text>
+<text x="104" y="217" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cvss_score</text>
+<text x="104" y="235" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cwe_ids</text>
+<text x="104" y="253" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">epss_score</text>
+<text x="104" y="271" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">is_kev</text>
+<text x="104" y="289" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">published_at</text>
+<text x="104" y="307" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">source_updated_at</text>
+<text x="104" y="325" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">updated_at</text>
+<rect x="820" y="70" width="330" height="182" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="832" y="91" font-size="15" fill="#111" text-anchor="start" font-weight="700">VulnerabilityRange</text>
+<text x="832" y="108" font-size="11" fill="#444" text-anchor="start">an affected package version range</text>
+<line x1="820" y1="116" x2="1150" y2="116" stroke="#111" stroke-width="1.5"/>
+<rect x="824" y="119" width="322" height="16" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="832" y="131" font-size="10" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="864" y="131" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">id</text>
+<text x="832" y="149" font-size="10" fill="#111" text-anchor="start" font-weight="700">FK</text>
+<text x="864" y="149" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="864" y="167" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">ecosystem</text>
+<text x="864" y="185" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">package_name</text>
+<text x="864" y="203" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">introduced</text>
+<text x="864" y="221" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">fixed</text>
+<text x="864" y="239" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">source</text>
+<rect x="820" y="330" width="330" height="164" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="832" y="351" font-size="15" fill="#111" text-anchor="start" font-weight="700">OutboxEvent</text>
+<text x="832" y="368" font-size="11" fill="#444" text-anchor="start">one per real change of a CVE</text>
+<line x1="820" y1="376" x2="1150" y2="376" stroke="#111" stroke-width="1.5"/>
+<rect x="824" y="379" width="322" height="16" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="832" y="391" font-size="10" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="864" y="391" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">event_id</text>
+<text x="864" y="409" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="864" y="427" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">event_type</text>
+<text x="864" y="445" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">payload</text>
+<text x="864" y="463" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">sent_at</text>
+<text x="864" y="481" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">failed_at</text>
+<rect x="60" y="470" width="320" height="128" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="72" y="491" font-size="15" fill="#111" text-anchor="start" font-weight="700">IngestionCheckpoint</text>
+<text x="72" y="508" font-size="11" fill="#444" text-anchor="start">one row per feed</text>
+<line x1="60" y1="516" x2="380" y2="516" stroke="#111" stroke-width="1.5"/>
+<rect x="64" y="519" width="312" height="16" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="72" y="531" font-size="10" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="104" y="531" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">source</text>
+<text x="104" y="549" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">last_synced_at</text>
+<text x="104" y="567" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">status</text>
+<text x="104" y="585" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">records_processed</text>
+<path d="M380 177.0 H600 V145.0 H820" fill="none" stroke="#111" stroke-width="1.5"/>
+<line x1="388" y1="169.0" x2="388" y2="185.0" stroke="#111" stroke-width="1.5"/>
+<line x1="394" y1="169.0" x2="394" y2="185.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="145.0" x2="820" y2="137.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="145.0" x2="820" y2="145.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="145.0" x2="820" y2="153.0" stroke="#111" stroke-width="1.5"/>
+<circle cx="798" cy="145.0" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="610" y="133.0" font-size="12" fill="#111" text-anchor="start" font-weight="700">has  (real foreign key)</text>
+<text x="610" y="167.0" font-size="11" fill="#111" text-anchor="start">ranges.cve_id -&gt; vulnerabilities.cve_id</text>
+<text x="610" y="183.0" font-size="11" fill="#111" text-anchor="start">ON DELETE CASCADE</text>
+<text x="406" y="169.0" font-size="13" fill="#111" text-anchor="start" font-weight="700">1</text>
+<text x="796" y="135.0" font-size="13" fill="#111" text-anchor="end" font-weight="700">0..*</text>
+<path d="M380 195.0 H560 V405.0 H820" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="388" y1="187.0" x2="388" y2="203.0" stroke="#111" stroke-width="1.5"/>
+<line x1="394" y1="187.0" x2="394" y2="203.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="405.0" x2="820" y2="397.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="405.0" x2="820" y2="405.0" stroke="#111" stroke-width="1.5"/>
+<line x1="806" y1="405.0" x2="820" y2="413.0" stroke="#111" stroke-width="1.5"/>
+<circle cx="798" cy="405.0" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="570" y="393.0" font-size="12" fill="#111" text-anchor="start" font-weight="700">announced by  (logical link, no FK)</text>
+<text x="570" y="427.0" font-size="11" fill="#111" text-anchor="start">outbox.cve_id holds the CVE id as text</text>
+<text x="570" y="443.0" font-size="11" fill="#111" text-anchor="start">events stay even if a CVE row is removed</text>
+<text x="406" y="213.0" font-size="13" fill="#111" text-anchor="start" font-weight="700">1</text>
+<text x="796" y="395.0" font-size="13" fill="#111" text-anchor="end" font-weight="700">0..*</text>
+<text x="400" y="531.0" font-size="12" fill="#111" text-anchor="start" font-weight="700">no relation to other tables:</text>
+<text x="400" y="549.0" font-size="11" fill="#111" text-anchor="start">5 fixed rows (nvd, ghsa, osv, epss, kev).</text>
+<text x="400" y="565.0" font-size="11" fill="#111" text-anchor="start">The same feed names appear as text in</text>
+<text x="400" y="581.0" font-size="11" fill="#111" text-anchor="start">ranges.source and in the outbox payload.</text>
+<text x="820" y="600" font-size="12" fill="#111" text-anchor="start" font-weight="700">Notation (crow&#x27;s foot)</text>
+<line x1="820" y1="622" x2="880" y2="622" stroke="#111" stroke-width="1.5"/>
+<line x1="872" y1="614" x2="872" y2="630" stroke="#111" stroke-width="1.5"/>
+<line x1="866" y1="614" x2="866" y2="630" stroke="#111" stroke-width="1.5"/>
+<text x="894" y="626" font-size="11" fill="#111" text-anchor="start">exactly one</text>
+<line x1="820" y1="648" x2="880" y2="648" stroke="#111" stroke-width="1.5"/>
+<line x1="866" y1="648" x2="880" y2="640" stroke="#111" stroke-width="1.5"/>
+<line x1="866" y1="648" x2="880" y2="648" stroke="#111" stroke-width="1.5"/>
+<line x1="866" y1="648" x2="880" y2="656" stroke="#111" stroke-width="1.5"/>
+<circle cx="858" cy="648" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="894" y="652" font-size="11" fill="#111" text-anchor="start">zero or many</text>
+<line x1="990" y1="622" x2="1050" y2="622" stroke="#111" stroke-width="1.5"/>
+<text x="1058" y="626" font-size="11" fill="#111" text-anchor="start">solid = foreign key</text>
+<line x1="990" y1="648" x2="1050" y2="648" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1058" y="652" font-size="11" fill="#111" text-anchor="start">dashed = logical only</text>
+<text x="30" y="702" font-size="12" fill="#444" text-anchor="start">DB diagram (ER, crow&#x27;s foot). Only key attributes shown; the schema diagram lists every column. Source: catalog/models.py, 2026-12-06.</text>
+</svg>

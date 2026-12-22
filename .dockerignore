@@ -1,0 +1,10 @@
+.venv
+.env
+.env.*
+!.env.example
+db.sqlite3
+.idea
+.git
+docs
+**/__pycache__
+**/*.pyc

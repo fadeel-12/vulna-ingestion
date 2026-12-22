@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2420" height="2358" viewBox="0 0 1210 1179" font-family="Hanken Grotesk,Helvetica,Arial,sans-serif" role="img" aria-label="UML class diagram. run_scheduler.Command uses SyncOrchestrator and the scheduler module. SyncOrchestrator owns five connectors, four of which use SlidingWindowRateLimiter, and creates or updates the four Django models. run_relay.Command calls relay.send_pending and creates NatsOutboxPublisher, which raises BrokerUnavailable; send_pending reads and updates OutboxEvent.">
+<defs>
+<marker id="umak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+<marker id="umopen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#111" stroke-width="1.5"/></marker>
+<marker id="umdia" viewBox="0 0 14 10" refX="0" refY="5" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 5L7 0L14 5L7 10z" fill="#111"/></marker>
+</defs>
+<rect width="1210" height="1179" fill="#fff"/>
+<text x="30" y="28" font-size="14" fill="#111" text-anchor="start" font-weight="700">UML class diagram: catalog app (WP1 ingestion)</text>
+<rect x="30" y="60" width="250" height="97" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="155.0" y="74" font-size="10" fill="#444" text-anchor="middle">«Django command»</text>
+<text x="155.0" y="90" font-size="13" fill="#111" text-anchor="middle" font-weight="700">run_scheduler.Command</text>
+<line x1="30" y1="96" x2="280" y2="96" stroke="#111" stroke-width="1.2"/>
+<line x1="30" y1="104" x2="280" y2="104" stroke="#111" stroke-width="1.2"/>
+<text x="38" y="118" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">add_arguments(parser)</text>
+<text x="38" y="133" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">handle(--once, --tick=60)</text>
+<text x="38" y="148" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">_run_source(source)</text>
+<rect x="30" y="197" width="250" height="82" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="155.0" y="211" font-size="10" fill="#444" text-anchor="middle">«module»</text>
+<text x="155.0" y="227" font-size="13" fill="#111" text-anchor="middle" font-weight="700">scheduler</text>
+<line x1="30" y1="233" x2="280" y2="233" stroke="#111" stroke-width="1.2"/>
+<line x1="30" y1="241" x2="280" y2="241" stroke="#111" stroke-width="1.2"/>
+<text x="38" y="255" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">due_sources(last_run, intervals,</text>
+<text x="38" y="270" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">    now) -&gt; list[str]</text>
+<rect x="320" y="60" width="330" height="263" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="485.0" y="76" font-size="13" fill="#111" text-anchor="middle" font-weight="700">SyncOrchestrator</text>
+<line x1="320" y1="82" x2="650" y2="82" stroke="#111" stroke-width="1.2"/>
+<text x="328" y="96" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- nvd: NvdConnector</text>
+<text x="328" y="111" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- ghsa: GhsaConnector</text>
+<text x="328" y="126" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- osv: OsvConnector</text>
+<text x="328" y="141" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- epss: EpssConnector</text>
+<text x="328" y="156" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- kev: KevConnector</text>
+<text x="328" y="171" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- publisher: VulnEventPublisher</text>
+<line x1="320" y1="180" x2="650" y2="180" stroke="#111" stroke-width="1.2"/>
+<text x="328" y="194" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ run(sources, days_back=1) -&gt; dict</text>
+<text x="328" y="209" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _sync_nvd(days_back)</text>
+<text x="328" y="224" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _sync_ghsa(days_back)</text>
+<text x="328" y="239" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _sync_osv(cve_ids) -&gt; int</text>
+<text x="328" y="254" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _sync_epss(cve_ids) -&gt; int</text>
+<text x="328" y="269" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _sync_kev() -&gt; int</text>
+<text x="328" y="284" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _upsert_vulnerability(rec, source)  «atomic»</text>
+<text x="328" y="299" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _upsert_threat(rec)  «atomic»</text>
+<text x="328" y="314" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _mark_running / _mark_success / _mark_failed</text>
+<rect x="690" y="60" width="240" height="68" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="810.0" y="76" font-size="13" fill="#111" text-anchor="middle" font-weight="700">NvdConnector</text>
+<line x1="690" y1="82" x2="930" y2="82" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="96" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- api_key; limit 5 or 45 / 30 s</text>
+<line x1="690" y1="105" x2="930" y2="105" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="119" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fetch_delta(start, end)</text>
+<rect x="690" y="138" width="240" height="83" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="810.0" y="154" font-size="13" fill="#111" text-anchor="middle" font-weight="700">GhsaConnector</text>
+<line x1="690" y1="160" x2="930" y2="160" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="174" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- token; limit 30 / 60 s</text>
+<line x1="690" y1="183" x2="930" y2="183" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="197" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fetch_delta(updated_since)</text>
+<text x="698" y="212" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ is_dummy_mode() -&gt; bool</text>
+<rect x="690" y="231" width="240" height="68" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="810.0" y="247" font-size="13" fill="#111" text-anchor="middle" font-weight="700">OsvConnector</text>
+<line x1="690" y1="253" x2="930" y2="253" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="267" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- limit 30 / 10 s</text>
+<line x1="690" y1="276" x2="930" y2="276" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="290" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fetch_for_cve(cve_id)</text>
+<rect x="690" y="309" width="240" height="68" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="810.0" y="325" font-size="13" fill="#111" text-anchor="middle" font-weight="700">EpssConnector</text>
+<line x1="690" y1="331" x2="930" y2="331" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="345" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- limit 20 / 10 s</text>
+<line x1="690" y1="354" x2="930" y2="354" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="368" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fetch_for_cves(cve_ids)</text>
+<rect x="690" y="387" width="240" height="68" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="810.0" y="403" font-size="13" fill="#111" text-anchor="middle" font-weight="700">KevConnector</text>
+<line x1="690" y1="409" x2="930" y2="409" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="423" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- one JSON file, no limiter</text>
+<line x1="690" y1="432" x2="930" y2="432" stroke="#111" stroke-width="1.2"/>
+<text x="698" y="446" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fetch_catalog()</text>
+<rect x="960" y="60" width="220" height="97" fill="#fff" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1070.0" y="74" font-size="10" fill="#444" text-anchor="middle">«legacy, to remove»</text>
+<text x="1070.0" y="90" font-size="13" fill="#111" text-anchor="middle" font-weight="700">VulnEventPublisher</text>
+<line x1="960" y1="96" x2="1180" y2="96" stroke="#111" stroke-width="1.2"/>
+<text x="968" y="110" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- redis_url</text>
+<text x="968" y="125" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- stream_name</text>
+<line x1="960" y1="134" x2="1180" y2="134" stroke="#111" stroke-width="1.2"/>
+<text x="968" y="148" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ publish(...)  (not called)</text>
+<rect x="960" y="197" width="220" height="83" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="1070.0" y="213" font-size="13" fill="#111" text-anchor="middle" font-weight="700">SlidingWindowRateLimiter</text>
+<line x1="960" y1="219" x2="1180" y2="219" stroke="#111" stroke-width="1.2"/>
+<text x="968" y="233" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- max_calls</text>
+<text x="968" y="248" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- period_seconds</text>
+<line x1="960" y1="257" x2="1180" y2="257" stroke="#111" stroke-width="1.2"/>
+<text x="968" y="271" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ acquire()</text>
+<path d="M650 120 H670" fill="none" stroke="#111" stroke-width="1.5" marker-start="url(#umdia)"/>
+<line x1="670" y1="120" x2="670" y2="405" stroke="#111" stroke-width="1.5"/>
+<path d="M670 78 H690" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<path d="M670 156 H690" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<path d="M670 249 H690" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<path d="M670 327 H690" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<path d="M670 405 H690" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<text x="655" y="112" font-size="11" fill="#111" text-anchor="start" font-weight="700">1</text>
+<line x1="930" y1="78" x2="945" y2="78" stroke="#111" stroke-width="1.2"/>
+<line x1="930" y1="156" x2="945" y2="156" stroke="#111" stroke-width="1.2"/>
+<line x1="930" y1="249" x2="945" y2="249" stroke="#111" stroke-width="1.2"/>
+<line x1="930" y1="327" x2="945" y2="327" stroke="#111" stroke-width="1.2"/>
+<line x1="945" y1="78" x2="945" y2="327" stroke="#111" stroke-width="1.2"/>
+<path d="M945 227 H960" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<text x="1070" y="296" font-size="10.5" fill="#111" text-anchor="middle">uses (NVD, GHSA, OSV, EPSS)</text>
+<path d="M600 60 V46 H1070 V60" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="800" y="42" font-size="10.5" fill="#111" text-anchor="start">publisher (old Redis path, no longer called)</text>
+<path d="M280 100 H320" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="284" y="94" font-size="10" fill="#111" text-anchor="start">«uses»</text>
+<path d="M155 157 V197" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="162" y="181" font-size="10" fill="#111" text-anchor="start">«calls»</text>
+<rect x="30" y="535" width="270" height="292" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="165.0" y="549" font-size="10" fill="#444" text-anchor="middle">«Django model»</text>
+<text x="165.0" y="565" font-size="13" fill="#111" text-anchor="middle" font-weight="700">Vulnerability</text>
+<line x1="30" y1="571" x2="300" y2="571" stroke="#111" stroke-width="1.2"/>
+<text x="38" y="585" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cve_id: str  {PK}</text>
+<text x="38" y="600" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ description: str</text>
+<text x="38" y="615" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cvss_score: float?</text>
+<text x="38" y="630" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cvss_vector: str</text>
+<text x="38" y="645" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cvss_severity: str</text>
+<text x="38" y="660" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cwe_ids: list</text>
+<text x="38" y="675" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ epss_score: float?</text>
+<text x="38" y="690" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ epss_percentile: float?</text>
+<text x="38" y="705" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ is_kev: bool</text>
+<text x="38" y="720" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ kev_date_added: date?</text>
+<text x="38" y="735" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ kev_due_date: date?</text>
+<text x="38" y="750" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ published_at: datetime?</text>
+<text x="38" y="765" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ source_updated_at: datetime?</text>
+<text x="38" y="780" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ created_at: datetime</text>
+<text x="38" y="795" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ updated_at: datetime</text>
+<line x1="30" y1="804" x2="300" y2="804" stroke="#111" stroke-width="1.2"/>
+<text x="38" y="818" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ __str__()</text>
+<rect x="340" y="535" width="260" height="232" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="470.0" y="549" font-size="10" fill="#444" text-anchor="middle">«Django model»</text>
+<text x="470.0" y="565" font-size="13" fill="#111" text-anchor="middle" font-weight="700">VulnerabilityRange</text>
+<line x1="340" y1="571" x2="600" y2="571" stroke="#111" stroke-width="1.2"/>
+<text x="348" y="585" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ id: int  {PK}</text>
+<text x="348" y="600" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ vulnerability: Vulnerability</text>
+<text x="348" y="615" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ ecosystem: str</text>
+<text x="348" y="630" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ package_name: str</text>
+<text x="348" y="645" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ purl: str</text>
+<text x="348" y="660" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ introduced: str</text>
+<text x="348" y="675" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ fixed: str</text>
+<text x="348" y="690" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ last_affected: str</text>
+<text x="348" y="705" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ raw_range: str</text>
+<text x="348" y="720" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ source: str</text>
+<text x="348" y="735" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ updated_at: datetime</text>
+<line x1="340" y1="744" x2="600" y2="744" stroke="#111" stroke-width="1.2"/>
+<text x="348" y="758" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ __str__()</text>
+<rect x="640" y="535" width="260" height="202" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="770.0" y="549" font-size="10" fill="#444" text-anchor="middle">«Django model»</text>
+<text x="770.0" y="565" font-size="13" fill="#111" text-anchor="middle" font-weight="700">OutboxEvent</text>
+<line x1="640" y1="571" x2="900" y2="571" stroke="#111" stroke-width="1.2"/>
+<text x="648" y="585" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ event_id: UUID  {PK}</text>
+<text x="648" y="600" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ event_type: str</text>
+<text x="648" y="615" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cve_id: str</text>
+<text x="648" y="630" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ payload: dict</text>
+<text x="648" y="645" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ created_at: datetime</text>
+<text x="648" y="660" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ sent_at: datetime?</text>
+<text x="648" y="675" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ attempts: int</text>
+<text x="648" y="690" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ last_error: str</text>
+<text x="648" y="705" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ failed_at: datetime?</text>
+<line x1="640" y1="714" x2="900" y2="714" stroke="#111" stroke-width="1.2"/>
+<text x="648" y="728" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ __str__()</text>
+<rect x="940" y="535" width="240" height="172" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="1060.0" y="549" font-size="10" fill="#444" text-anchor="middle">«Django model»</text>
+<text x="1060.0" y="565" font-size="13" fill="#111" text-anchor="middle" font-weight="700">IngestionCheckpoint</text>
+<line x1="940" y1="571" x2="1180" y2="571" stroke="#111" stroke-width="1.2"/>
+<text x="948" y="585" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ source: str  {PK}</text>
+<text x="948" y="600" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ last_synced_at: datetime?</text>
+<text x="948" y="615" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ cursor: str</text>
+<text x="948" y="630" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ status: Status</text>
+<text x="948" y="645" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ records_processed: int</text>
+<text x="948" y="660" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ last_error: str</text>
+<text x="948" y="675" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ updated_at: datetime</text>
+<line x1="940" y1="684" x2="1180" y2="684" stroke="#111" stroke-width="1.2"/>
+<text x="948" y="698" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ __str__()</text>
+<rect x="940" y="747" width="240" height="112" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="1060.0" y="761" font-size="10" fill="#444" text-anchor="middle">«enumeration»</text>
+<text x="1060.0" y="777" font-size="13" fill="#111" text-anchor="middle" font-weight="700">Status</text>
+<line x1="940" y1="783" x2="1180" y2="783" stroke="#111" stroke-width="1.2"/>
+<text x="948" y="797" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">IDLE</text>
+<text x="948" y="812" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">RUNNING</text>
+<text x="948" y="827" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">SUCCESS</text>
+<text x="948" y="842" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">FAILED</text>
+<line x1="940" y1="851" x2="1180" y2="851" stroke="#111" stroke-width="1.2"/>
+<path d="M1060 707 V747" fill="none" stroke="#111" stroke-width="1.5" marker-start="url(#umdia)"/>
+<path d="M340 605 H300" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<text x="306" y="599" font-size="11" fill="#111" text-anchor="start" font-weight="700">1</text>
+<text x="334" y="621" font-size="13" fill="#111" text-anchor="end" font-weight="700">*</text>
+<text x="320" y="637" font-size="10" fill="#111" text-anchor="middle">ranges</text>
+<path d="M485 323 V505" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="165" y1="505" x2="1060" y2="505" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M165 505 V535" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<path d="M470 505 V535" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<path d="M770 505 V535" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<path d="M1060 505 V535" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="495" y="497" font-size="10.5" fill="#111" text-anchor="start">«creates / updates» inside one transaction</text>
+<rect x="30" y="919" width="250" height="82" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="155.0" y="933" font-size="10" fill="#444" text-anchor="middle">«Django command»</text>
+<text x="155.0" y="949" font-size="13" fill="#111" text-anchor="middle" font-weight="700">run_relay.Command</text>
+<line x1="30" y1="955" x2="280" y2="955" stroke="#111" stroke-width="1.2"/>
+<line x1="30" y1="963" x2="280" y2="963" stroke="#111" stroke-width="1.2"/>
+<text x="38" y="977" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">add_arguments(parser)</text>
+<text x="38" y="992" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">handle(--once, --interval=2.0)</text>
+<rect x="340" y="919" width="260" height="97" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="470.0" y="933" font-size="10" fill="#444" text-anchor="middle">«module»</text>
+<text x="470.0" y="949" font-size="13" fill="#111" text-anchor="middle" font-weight="700">relay</text>
+<line x1="340" y1="955" x2="600" y2="955" stroke="#111" stroke-width="1.2"/>
+<text x="348" y="969" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">MAX_ATTEMPTS = 5</text>
+<line x1="340" y1="978" x2="600" y2="978" stroke="#111" stroke-width="1.2"/>
+<text x="348" y="992" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">send_pending(publish, batch_size=100,</text>
+<text x="348" y="1007" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">    max_attempts=5) -&gt; int</text>
+<rect x="640" y="919" width="260" height="67" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="770.0" y="933" font-size="10" fill="#444" text-anchor="middle">«exception»</text>
+<text x="770.0" y="949" font-size="13" fill="#111" text-anchor="middle" font-weight="700">BrokerUnavailable</text>
+<line x1="640" y1="955" x2="900" y2="955" stroke="#111" stroke-width="1.2"/>
+<text x="648" y="969" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">extends Exception</text>
+<line x1="640" y1="978" x2="900" y2="978" stroke="#111" stroke-width="1.2"/>
+<rect x="940" y="919" width="240" height="158" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="1060.0" y="935" font-size="13" fill="#111" text-anchor="middle" font-weight="700">NatsOutboxPublisher</text>
+<line x1="940" y1="941" x2="1180" y2="941" stroke="#111" stroke-width="1.2"/>
+<text x="948" y="955" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- url: str</text>
+<text x="948" y="970" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- nc: NATS client</text>
+<text x="948" y="985" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- js: JetStream</text>
+<text x="948" y="1000" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- loop: event loop</text>
+<line x1="940" y1="1009" x2="1180" y2="1009" stroke="#111" stroke-width="1.2"/>
+<text x="948" y="1023" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ __call__(event)</text>
+<text x="948" y="1038" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _connect()</text>
+<text x="948" y="1053" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">- _publish(event)</text>
+<text x="948" y="1068" font-size="10.5" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">+ close()</text>
+<path d="M280 969 H340" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="284" y="963" font-size="10" fill="#111" text-anchor="start">«calls»</text>
+<path d="M600 969 H640" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="620" y="913" font-size="10" fill="#111" text-anchor="middle">«catches»</text>
+<path d="M940 969 H900" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="920" y="913" font-size="10" fill="#111" text-anchor="middle">«raises»</text>
+<path d="M520 919 V895 H770 V737" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="778" y="889" font-size="10" fill="#111" text-anchor="start">«reads / updates»</text>
+<path d="M155 1001 V1101 H1060 V1077" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="600" y="1095" font-size="10.5" fill="#111" text-anchor="middle">«creates» plug = NatsOutboxPublisher(), passed to send_pending as publish</text>
+<text x="30" y="1135" font-size="12" fill="#111" text-anchor="start" font-weight="700">Notation</text>
+<path d="M110 1131 H170" fill="none" stroke="#111" stroke-width="1.5" marker-start="url(#umdia)"/>
+<text x="178" y="1135" font-size="10.5" fill="#111" text-anchor="start">composition (owns)</text>
+<path d="M320 1131 H380" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#umopen)"/>
+<text x="388" y="1135" font-size="10.5" fill="#111" text-anchor="start">association</text>
+<path d="M490 1131 H550" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#umopen)"/>
+<text x="558" y="1135" font-size="10.5" fill="#111" text-anchor="start">dependency (uses / calls)</text>
+<text x="740" y="1135" font-size="10.5" fill="#111" text-anchor="start">+ public   - private   ? = nullable   «atomic» = @transaction.atomic</text>
+<text x="30" y="1161" font-size="12" fill="#444" text-anchor="start">UML class diagram. Classes, attributes and methods from catalog/*.py, 2026-12-06. API views and serializers are left out.</text>
+</svg>

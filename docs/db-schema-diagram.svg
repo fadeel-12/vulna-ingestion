@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2420" height="1504" viewBox="0 0 1210 752" font-family="Hanken Grotesk,Helvetica,Arial,sans-serif" role="img" aria-label="Physical schema of the four tables with SQL types, nullability, primary keys, the foreign key from vulnerability_ranges.cve_id to vulnerabilities.cve_id, the unique constraint uq_vuln_range_dedup and all indexes.">
+<defs>
+<marker id="scak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+<marker id="scopen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#111" stroke-width="1.5"/></marker>
+<marker id="scdia" viewBox="0 0 14 10" refX="0" refY="5" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 5L7 0L14 5L7 10z" fill="#111"/></marker>
+</defs>
+<rect width="1210" height="752" fill="#fff"/>
+<text x="30" y="30" font-size="14" fill="#111" text-anchor="start" font-weight="700">Physical schema (SQLite now; same columns on Postgres later)</text>
+<line x1="30" y1="42" x2="1180" y2="42" stroke="#bbb" stroke-width="1.5"/>
+<rect x="30" y="60" width="380" height="341" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="42" y="81" font-size="15" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">vulnerabilities</text>
+<text x="42" y="98" font-size="11" fill="#444" text-anchor="start">PK cve_id, index on updated_at</text>
+<line x1="30" y1="106" x2="410" y2="106" stroke="#111" stroke-width="1.5"/>
+<rect x="34" y="109" width="372" height="17" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="40" y="122" font-size="9" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="92" y="122" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="230" y="122" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(32)</text>
+<text x="400" y="122" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="141" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="141" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">description</text>
+<text x="230" y="141" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">text</text>
+<text x="400" y="141" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="160" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="160" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cvss_score</text>
+<text x="230" y="160" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">real</text>
+<text x="400" y="160" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="179" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="179" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cvss_vector</text>
+<text x="230" y="179" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(128)</text>
+<text x="400" y="179" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="198" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="198" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cvss_severity</text>
+<text x="230" y="198" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(16)</text>
+<text x="400" y="198" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="217" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="217" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cwe_ids</text>
+<text x="230" y="217" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">text (JSON)</text>
+<text x="400" y="217" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="236" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="236" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">epss_score</text>
+<text x="230" y="236" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">real</text>
+<text x="400" y="236" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="255" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="255" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">epss_percentile</text>
+<text x="230" y="255" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">real</text>
+<text x="400" y="255" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="274" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="274" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">is_kev</text>
+<text x="230" y="274" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">bool</text>
+<text x="400" y="274" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="293" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="293" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">kev_date_added</text>
+<text x="230" y="293" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">date</text>
+<text x="400" y="293" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="312" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="312" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">kev_due_date</text>
+<text x="230" y="312" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">date</text>
+<text x="400" y="312" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="331" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="331" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">published_at</text>
+<text x="230" y="331" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="400" y="331" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="350" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="350" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">source_updated_at</text>
+<text x="230" y="350" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="400" y="350" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="40" y="369" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="92" y="369" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">created_at</text>
+<text x="230" y="369" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="400" y="369" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="40" y="388" font-size="9" fill="#111" text-anchor="start" font-weight="700">IX</text>
+<text x="92" y="388" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">updated_at</text>
+<text x="230" y="388" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="400" y="388" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<rect x="440" y="60" width="370" height="265" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="452" y="81" font-size="15" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">vulnerability_ranges</text>
+<text x="452" y="98" font-size="11" fill="#444" text-anchor="start">unique: uq_vuln_range_dedup</text>
+<line x1="440" y1="106" x2="810" y2="106" stroke="#111" stroke-width="1.5"/>
+<rect x="444" y="109" width="362" height="17" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="450" y="122" font-size="9" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="502" y="122" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">id</text>
+<text x="625" y="122" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">integer auto</text>
+<text x="800" y="122" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="141" font-size="9" fill="#111" text-anchor="start" font-weight="700">FK IX UQ</text>
+<text x="502" y="141" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="625" y="141" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(32)</text>
+<text x="800" y="141" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="160" font-size="9" fill="#111" text-anchor="start" font-weight="700">IX UQ</text>
+<text x="502" y="160" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">ecosystem</text>
+<text x="625" y="160" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(64)</text>
+<text x="800" y="160" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="179" font-size="9" fill="#111" text-anchor="start" font-weight="700">IX UQ</text>
+<text x="502" y="179" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">package_name</text>
+<text x="625" y="179" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(255)</text>
+<text x="800" y="179" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="198" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="502" y="198" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">purl</text>
+<text x="625" y="198" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(512)</text>
+<text x="800" y="198" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="217" font-size="9" fill="#111" text-anchor="start" font-weight="700">UQ</text>
+<text x="502" y="217" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">introduced</text>
+<text x="625" y="217" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(128)</text>
+<text x="800" y="217" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="236" font-size="9" fill="#111" text-anchor="start" font-weight="700">UQ</text>
+<text x="502" y="236" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">fixed</text>
+<text x="625" y="236" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(128)</text>
+<text x="800" y="236" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="255" font-size="9" fill="#111" text-anchor="start" font-weight="700">UQ</text>
+<text x="502" y="255" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">last_affected</text>
+<text x="625" y="255" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(128)</text>
+<text x="800" y="255" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="274" font-size="9" fill="#111" text-anchor="start" font-weight="700">UQ</text>
+<text x="502" y="274" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">raw_range</text>
+<text x="625" y="274" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(255)</text>
+<text x="800" y="274" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="293" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="502" y="293" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">source</text>
+<text x="625" y="293" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(32)</text>
+<text x="800" y="293" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="450" y="312" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="502" y="312" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">updated_at</text>
+<text x="625" y="312" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="800" y="312" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<rect x="840" y="60" width="340" height="227" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="852" y="81" font-size="15" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">ingestion_outbox</text>
+<text x="852" y="98" font-size="11" fill="#444" text-anchor="start">no FK: cve_id is plain text</text>
+<line x1="840" y1="106" x2="1180" y2="106" stroke="#111" stroke-width="1.5"/>
+<rect x="844" y="109" width="332" height="17" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="850" y="122" font-size="9" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="902" y="122" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">event_id</text>
+<text x="1030" y="122" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">char(32)</text>
+<text x="1170" y="122" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="141" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="141" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">event_type</text>
+<text x="1030" y="141" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(64)</text>
+<text x="1170" y="141" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="160" font-size="9" fill="#111" text-anchor="start" font-weight="700">IX</text>
+<text x="902" y="160" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cve_id</text>
+<text x="1030" y="160" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(32)</text>
+<text x="1170" y="160" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="179" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="179" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">payload</text>
+<text x="1030" y="179" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">text (JSON)</text>
+<text x="1170" y="179" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="198" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="198" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">created_at</text>
+<text x="1030" y="198" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="1170" y="198" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="217" font-size="9" fill="#111" text-anchor="start" font-weight="700">IX</text>
+<text x="902" y="217" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">sent_at</text>
+<text x="1030" y="217" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="1170" y="217" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="850" y="236" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="236" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">attempts</text>
+<text x="1030" y="236" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">integer</text>
+<text x="1170" y="236" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="255" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="255" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">last_error</text>
+<text x="1030" y="255" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">text</text>
+<text x="1170" y="255" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="274" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="274" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">failed_at</text>
+<text x="1030" y="274" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="1170" y="274" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<rect x="840" y="317" width="340" height="189" fill="#ececea" stroke="#111" stroke-width="1.5"/>
+<text x="852" y="338" font-size="15" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">ingestion_checkpoints</text>
+<text x="852" y="355" font-size="11" fill="#444" text-anchor="start">no FK, 5 rows</text>
+<line x1="840" y1="363" x2="1180" y2="363" stroke="#111" stroke-width="1.5"/>
+<rect x="844" y="366" width="332" height="17" fill="#ffe600" stroke="#111" stroke-width="0"/>
+<text x="850" y="379" font-size="9" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="902" y="379" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,monospace">source</text>
+<text x="1030" y="379" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(32)</text>
+<text x="1170" y="379" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="398" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="398" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">last_synced_at</text>
+<text x="1030" y="398" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="1170" y="398" font-size="10" fill="#666" text-anchor="end">NULL</text>
+<text x="850" y="417" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="417" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">cursor</text>
+<text x="1030" y="417" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(255)</text>
+<text x="1170" y="417" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="436" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="436" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">status</text>
+<text x="1030" y="436" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">varchar(16)</text>
+<text x="1170" y="436" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="455" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="455" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">records_processed</text>
+<text x="1030" y="455" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">integer</text>
+<text x="1170" y="455" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="474" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="474" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">last_error</text>
+<text x="1030" y="474" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">text</text>
+<text x="1170" y="474" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<text x="850" y="493" font-size="9" fill="#111" text-anchor="start" font-weight="700"></text>
+<text x="902" y="493" font-size="12" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">updated_at</text>
+<text x="1030" y="493" font-size="11" fill="#333" text-anchor="start" font-family="ui-monospace,Menlo,monospace">datetime</text>
+<text x="1170" y="493" font-size="10" fill="#666" text-anchor="end">NOT NULL</text>
+<path d="M440 136.5 H425 V117.5 H412" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#scak)"/>
+<text x="418" y="109.5" font-size="10" fill="#111" text-anchor="start" font-weight="700">FK</text>
+<text x="440" y="540" font-size="12" fill="#111" text-anchor="start" font-weight="700">Constraints and indexes (real names from the database)</text>
+<text x="440" y="562" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">FOREIGN KEY vulnerability_ranges.cve_id REFERENCES vulnerabilities(cve_id)</text>
+<text x="440" y="580" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">    ON DELETE CASCADE  -&gt; deleting a CVE deletes its ranges</text>
+<text x="440" y="598" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">UNIQUE uq_vuln_range_dedup (cve_id, ecosystem, package_name,</text>
+<text x="440" y="616" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">    introduced, fixed, last_affected, raw_range)  -&gt; no duplicate ranges</text>
+<text x="440" y="634" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">CHECK JSON_VALID(cwe_ids), CHECK JSON_VALID(payload)</text>
+<text x="440" y="652" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">INDEX vulnerabilities(updated_at)  -&gt; API: recently changed</text>
+<text x="440" y="670" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">INDEX vulnerability_ranges(ecosystem), (package_name), (cve_id)</text>
+<text x="440" y="688" font-size="11" fill="#111" text-anchor="start" font-family="ui-monospace,Menlo,monospace">INDEX ingestion_outbox(cve_id), (sent_at)  -&gt; relay finds pending fast</text>
+<text x="30" y="435" font-size="12" fill="#111" text-anchor="start" font-weight="700">Key column</text>
+<text x="30" y="457" font-size="10" fill="#111" text-anchor="start" font-weight="700">PK</text>
+<text x="64" y="457" font-size="11" fill="#111" text-anchor="start">primary key</text>
+<text x="30" y="475" font-size="10" fill="#111" text-anchor="start" font-weight="700">FK</text>
+<text x="64" y="475" font-size="11" fill="#111" text-anchor="start">foreign key</text>
+<text x="30" y="493" font-size="10" fill="#111" text-anchor="start" font-weight="700">UQ</text>
+<text x="64" y="493" font-size="11" fill="#111" text-anchor="start">part of a unique constraint</text>
+<text x="30" y="511" font-size="10" fill="#111" text-anchor="start" font-weight="700">IX</text>
+<text x="64" y="511" font-size="11" fill="#111" text-anchor="start">has its own index</text>
+<text x="30" y="539" font-size="11" fill="#111" text-anchor="start">Text with (JSON) is a Django JSONField.</text>
+<text x="30" y="555" font-size="11" fill="#111" text-anchor="start">UUID is stored as 32 hex chars in SQLite.</text>
+<text x="30" y="734" font-size="12" fill="#444" text-anchor="start">Schema diagram. Types, constraints and index names read from db.sqlite3 (sqlite_master), 2026-12-06.</text>
+</svg>
